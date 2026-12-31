@@ -42,10 +42,11 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
   way it says (see "How commits bump the packages" below).
 - **How commits bump the packages** (`nx release`, fixed group, conventional commits): whatever nx itself
   computes. `scripts/release-bump-lint.mjs` (run by commit-lint after the format check) calls nx release's own
-  functions instead of mimicking them: `getGitDiff` / `parseCommits` (greedy scope regex, `BREAKING CHANGE:` in the
-  body), `getCommitsRelevantToProjects` with nx release's `resolveAffectedFilesPerCommitInProjectGraph` (the same
-  file → project mapping as `nx affected`, so a removed root dependency, a changed nx plugin, a package dropped from
-  the lockfile, `nx.json` or `tsconfig.base.json` all count against every project), and `determineSemverChange`.
+  functions instead of mimicking them: `getGitDiff` / `parseCommits` (greedy scope regex, `BREAKING CHANGE:` or
+  `BREAKING-CHANGE:` in the body), `getCommitsRelevantToProjects` with nx release's
+  `resolveAffectedFilesPerCommitInProjectGraph` (the same file → project mapping as `nx affected`, so a removed root
+  dependency, a changed nx plugin, a package dropped from the lockfile, `nx.json` or `tsconfig.base.json` all count
+  against every project), and `determineSemverChange`.
   Every commit in the PR, and the squash commit GitHub would create (the PR title followed by every commit's full
   message, over the whole PR diff), is checked: a commit that changes package files and is a `feat` or breaking
   change but gets a lower bump from nx fails (use the scope of a package it really changes, or split it); a commit
@@ -54,7 +55,7 @@ These gates were carried over from aiao-io/rxdb (main at `bc30421`) with their u
   (a second `): ` in the description swallows the scope and the `!`). nx's default `useCommitScope: true` is kept;
   `pluginsConfig["@nx/js"].projectsAffectedByDependencyUpdates: "auto"` makes nx compare the lockfile's packages
   instead of counting every lockfile change against every project. The packages are 0.x, so nx shifts bumps down by
-  one (`fix` and `feat` give a patch, a breaking change a minor). The nx internals are pinned to nx 24.1.1
+  one (`fix` and `feat` give a patch, a breaking change a minor). The nx internals are pinned to nx 24.2.1
   (`release-bump-lint.spec.mjs` fails on another version or changed signatures), and
   `scripts/nx-release-bump.spec.mjs` runs nx's own `releaseVersion` (dry run) on real commits in a scratch
   repository for each case and asserts that commit-lint rejects exactly the commits whose bump differs from what
