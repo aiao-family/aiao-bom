@@ -4,7 +4,7 @@
  * 提交会怎样让四个发布包升版，直接用 nx release 自己的函数算（共性规格 Q），不再手写模拟：
  *
  * - 解析：nx 的 `getGitDiff` + `parseCommits`（`parseGitCommit`：标题按 nx 的 ConventionalCommitRegex 解析，正文里的
- *   `BREAKING CHANGE:` 也算破坏性）。
+ *   `BREAKING CHANGE:` / `BREAKING-CHANGE:` 也算破坏性）。
  * - 受影响项目与升版幅度：nx 的 `getCommitsRelevantToProjects` + `determineSemverChange`，文件 → 项目用 nx release 自己的
  *   `ReleaseGraph.resolveAffectedFilesPerCommitInProjectGraph`（与 `nx affected` 同一套：删根依赖、改 nx 插件、锁文件里
  *   移除包、nx.json、tsconfig.base.json 都会被算成影响全部项目，以 nx 的计算为准）。
@@ -32,7 +32,7 @@ import projectGraphModule from 'nx/src/project-graph/project-graph.js';
 import matching from 'nx/src/utils/find-matching-projects.js';
 
 /** 这些 nx 内部函数核对过的 nx 版本。 */
-export const NX_VERIFIED_VERSION = '24.1.1';
+export const NX_VERIFIED_VERSION = '24.2.1';
 
 /** release-bump-lint 依赖的 nx 内部函数及其形参个数，nx 升级后形状变了时单测先失败。 */
 export const NX_INTERNALS = {

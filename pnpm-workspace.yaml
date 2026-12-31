@@ -36,7 +36,7 @@ overrides:
   # @vue/test-utils 的格式化工具仍依赖 glob 13 和 minimatch 10，这两条旧版本线没有安全修复。
   'js-beautify@2.0.3>glob': 14.0.9
   'editorconfig@3.0.2>minimatch': 11.0.13
-  # Nx 24.1.1 及其插件精确依赖 11.0.8，升级到修复缓存问题的补丁版本。
+  # Nx 24.2.1 及其插件精确依赖 11.0.8，升级到修复缓存问题的补丁版本。
   minimatch@11.0.8: 11.0.13
   # @visactor/vtable → @visactor/vrender-kits → roughjs / points-on-path 依赖 points-on-curve，roughjs 还直接导入
   # `points-on-curve/lib/curve-to-bezier.js` 子路径。rxdb 单仓为与 Plait 共用一版钉在 1.0.1；本仓库没有 Plait，

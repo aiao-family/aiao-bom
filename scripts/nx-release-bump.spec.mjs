@@ -175,7 +175,7 @@ function dueVersion(messages, files) {
   if (!touched) return null;
   const levels = messages.map(message => {
     const header = /^(?<type>[^\s():!]+)\([^)]+\)(?<breaking>!)?: /.exec(message);
-    if (header?.groups.breaking || message.includes('BREAKING CHANGE:')) return 3;
+    if (header?.groups.breaking || /BREAKING[ -]CHANGE:/.test(message)) return 3;
     return { feat: 2, fix: 1 }[header?.groups.type] ?? 0;
   });
   return BUMPED[Math.max(...levels)];
@@ -275,6 +275,12 @@ const SCENARIOS = [
   {
     title: '正文里的 BREAKING CHANGE，scope 是受影响的包',
     message: 'fix(rxdb-plugin-bom): 改名\n\nBREAKING CHANGE: 旧名删除',
+    change: append('packages/rxdb-plugin-bom/src/index.ts', 'export const renamed = 1;'),
+    version: '2.0.0'
+  },
+  {
+    title: '正文里用连字符写的 BREAKING-CHANGE（nx 24.2 起同样算破坏性）',
+    message: 'fix(rxdb-plugin-bom): 改名\n\nBREAKING-CHANGE: 旧名删除',
     change: append('packages/rxdb-plugin-bom/src/index.ts', 'export const renamed = 1;'),
     version: '2.0.0'
   },
