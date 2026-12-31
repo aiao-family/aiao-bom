@@ -21,6 +21,16 @@ gitShallowHosts:
 # overrides 只统一传递依赖的版本，不钉直接依赖：Dependabot 只改 package.json，被这里钉住的直接依赖升级会被钉回去
 # （见 .github/dependabot.yml）。typescript 例外：它带补丁，Dependabot 里 ignore，手工升级。
 overrides:
+  # 只用于在 fork 里试跑，不合并：候选版还没上 npm，装 vendor/ 里的安装包。
+  '@aiao/rx': file:vendor/aiao-0.1.0-rc.1/aiao-rx-0.1.0-rc.1.tgz
+  '@aiao/rx-adapter-encrypted': file:vendor/aiao-0.1.0-rc.1/aiao-rx-adapter-encrypted-0.1.0-rc.1.tgz
+  '@aiao/rx-adapter-pglite': file:vendor/aiao-0.1.0-rc.1/aiao-rx-adapter-pglite-0.1.0-rc.1.tgz
+  '@aiao/rx-adapter-sqlite-core': file:vendor/aiao-0.1.0-rc.1/aiao-rx-adapter-sqlite-core-0.1.0-rc.1.tgz
+  '@aiao/rx-adapter-wa-sqlite': file:vendor/aiao-0.1.0-rc.1/aiao-rx-adapter-wa-sqlite-0.1.0-rc.1.tgz
+  '@aiao/rx-devtools': file:vendor/aiao-0.1.0-rc.1/aiao-rx-devtools-0.1.0-rc.1.tgz
+  '@aiao/rx-plugin-history': file:vendor/aiao-0.1.0-rc.1/aiao-rx-plugin-history-0.1.0-rc.1.tgz
+  '@aiao/rx-plugin-working-tree': file:vendor/aiao-0.1.0-rc.1/aiao-rx-plugin-working-tree-0.1.0-rc.1.tgz
+  '@aiao/utils': file:vendor/aiao-0.1.0-rc.1/aiao-utils-0.1.0-rc.1.tgz
   '@babel/core@7': ^7.29.7
   '@visactor/vtable>lodash': ^4.18.1
   # 这条会盖掉各包自己的范围，下限要跟上 minimatch 11.0.31 要求的 ^5.1.6。
